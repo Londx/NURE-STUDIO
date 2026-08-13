@@ -1,263 +1,206 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Nure Studio | Design digital premium</title>
-
-  <meta name="description" content="Nure Studio cria sites modernos, landing pages e experiências digitais premium para marcas que querem parecer maiores.">
-
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nure Studio | Ideias que ganham vida na web</title>
+<meta name="description" content="A Nure é um estúdio criativo que transforma ideias em sites e experiências digitais personalizadas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<header>
-  <a href="#inicio" class="logo">Nure Studio</a>
 
-  <nav>
-    <a href="#projetos">Projetos</a>
-    <a href="#servicos">Serviços</a>
-    <a href="#processo">Processo</a>
-    <a href="#contato">Contato</a>
-  </nav>
 
-  <div class="header-actions">
-    <a href="https://www.instagram.com/nure__studio" target="_blank" class="btn-outline">Instagram</a>
-    <a href="https://tally.so/r/obk9oO" target="_blank" class="btn-dark">Orçamento</a>
+<canvas id="particleCanvas"></canvas>
+<div class="noise"></div>
+
+<!-- NAV -->
+<header id="header">
+  <div class="container">
+    <nav>
+      <div class="logo">NURE<sup>+</sup><span class="tag">STUDIO</span></div>
+      <ul class="nav-links" id="navLinks">
+        <span class="nav-indicator" id="navIndicator"></span>
+        <li><a href="#inicio" data-section="inicio">Home</a></li>
+        <li><a href="#explorar" data-section="explorar">Explorar</a></li>
+        <li><a href="#lab" data-section="lab">Nure Lab</a></li>
+        <li><a href="#sobre" data-section="sobre">Sobre</a></li>
+        <li><a href="#contato" data-section="contato">Contato</a></li>
+      </ul>
+      <a href="https://wa.me/5563991304625" class="btn btn-outline nav-cta" target="_blank" rel="noopener">
+        <span class="nav-cta-text">Falar com a Nure</span>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.5.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm5.9 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5s.7 1.7.7 1.8c.1.2.1.3 0 .5s-.2.3-.3.5-.3.4-.4.5c-.1.2-.3.3-.1.6.2.3.9 1.4 1.9 2.3 1.3 1.1 2.4 1.5 2.7 1.6.3.1.5.1.7-.1s.7-.8.9-1.1.4-.2.6-.1l1.6.8c.2.1.4.2.4.3.1.2.1.9-.1 1.5z"/></svg>
+      </a>
+    </nav>
   </div>
 </header>
 
-<main>
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="stars" id="stars"></div>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Estúdio criativo digital</div>
+        <h1>
+          <span class="line"><span>Ideias que</span></span>
+          <span class="line"><span>ganham <em class="grad-text" style="font-style:normal;">vida</em></span></span>
+          <span class="line"><span>na web.</span></span>
+        </h1>
+        <p class="lead">Criamos sites e experiências digitais para negócios, eventos e momentos especiais.</p>
+        <div class="actions">
+          <a href="#explorar" class="btn btn-primary">
+            Explorar
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+          <a href="https://wa.me/5563991304625" class="btn btn-outline" target="_blank" rel="noopener">
+            Falar com a Nure
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.5.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm5.9 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5s.7 1.7.7 1.8c.1.2.1.3 0 .5s-.2.3-.3.5-.3.4-.4.5c-.1.2-.3.3-.1.6.2.3.9 1.4 1.9 2.3 1.3 1.1 2.4 1.5 2.7 1.6.3.1.5.1.7-.1s.7-.8.9-1.1.4-.2.6-.1l1.6.8c.2.1.4.2.4.3.1.2.1.9-.1 1.5z"/></svg>
+          </a>
+        </div>
+      </div>
 
-  <section class="hero" id="inicio">
-    <p class="eyebrow">Estúdio de design digital</p>
-
-    <h1>
-      Design digital para marcas que querem parecer <span>maiores.</span>
-    </h1>
-
-    <p class="hero-text">
-      Criamos sites, landing pages e experiências visuais com estética premium,
-      clareza estratégica e presença profissional.
-    </p>
-
-    <div class="hero-buttons">
-      <a href="https://tally.so/r/obk9oO" target="_blank" class="btn-dark">Solicitar orçamento</a>
-      <a href="https://www.instagram.com/nure__studio" target="_blank" class="btn-outline">Ver Instagram</a>
+      <div class="laptop-wrap">
+        <svg class="sparkle" style="top:-10px;right:60px;width:34px;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.2 7.8L22 10l-7.8 2.2L12 20l-2.2-7.8L2 10l7.8-2.2z"/></svg>
+        <div class="laptop" id="laptop">
+          <div class="screen">
+            <div class="mini-nav">
+              <div class="mini-logo">NURE<sup style="font-size:8px;">+</sup></div>
+              <div class="mini-links"><span>Home</span><span>Sobre</span><span>Projetos</span><span>Contato</span></div>
+            </div>
+            <div class="mini-hero">
+              <h4>Experiências<br>que conectam.</h4>
+              <p>Cada detalhe faz a diferença.</p>
+              <span class="mini-btn">Ver projetos</span>
+            </div>
+            <div class="mountain"></div>
+          </div>
+          <div class="base"></div>
+          <div class="cam-glow"></div>
+        </div>
+      </div>
     </div>
-  </section>
-
-  <div class="marquee">
-    <span>Sites modernos</span>
-    <span>•</span>
-    <span>Landing pages</span>
-    <span>•</span>
-    <span>Design digital</span>
-    <span>•</span>
-    <span>Presença premium</span>
   </div>
+</section>
 
-  <section class="case-section" id="case-aurora">
-    <div class="case-top">
-      <p class="eyebrow">Case conceitual</p>
-      <h2>Clínica Aurora</h2>
-      <p>
-        Website institucional para clínica estética premium, com foco em confiança,
-        sofisticação e agendamento de avaliações.
-      </p>
-    </div>
-
-    <div class="case-visual case-aurora">
-      <div class="case-browser">
-        <small>AURORA CLINIC</small>
-        <h3>Beleza natural com cuidado premium.</h3>
-        <p>Tratamentos estéticos personalizados em um ambiente elegante e acolhedor.</p>
+<!-- ABOUT -->
+<section id="sobre">
+  <div class="container">
+    <div class="about reveal">
+      <div class="about-top">
+        <div>
+          <h2 style="font-size:28px;">O que é a Nure? <span style="color:var(--violet-2);">✦</span></h2>
+        </div>
+        <p style="color:var(--muted);font-size:15.5px;line-height:1.7;">A Nure é um estúdio criativo que transforma ideias em sites e experiências digitais personalizadas. Do profissional ao pessoal, do simples ao inesquecível.</p>
+      </div>
+      <div class="features stagger" id="features">
+        <div class="feature" style="--i:0;">
+          <div class="f-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4L2 12l6 8M16 4l6 8-6 8"/></svg></div>
+          <h4>Feito sob medida</h4>
+          <p>Cada projeto é único e pensado para o que você precisa.</p>
+        </div>
+        <div class="feature" style="--i:1;">
+          <div class="f-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l1.8 5.4L19 9l-5.2 1.6L12 16l-1.8-5.4L5 9l5.2-1.6z"/></svg></div>
+          <h4>Design com propósito</h4>
+          <p>Beleza que comunica, conecta e gera resultados.</p>
+        </div>
+        <div class="feature" style="--i:2;">
+          <div class="f-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          <h4>Funciona em qualquer lugar</h4>
+          <p>Sites responsivos para todos os dispositivos.</p>
+        </div>
+        <div class="feature" style="--i:3;">
+          <div class="f-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg></div>
+          <h4>Momentos que ficam</h4>
+          <p>Criamos experiências que marcam e emocionam.</p>
+        </div>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="case-details">
-      <div>
-        <h3>Objetivo</h3>
-        <p>Transmitir uma imagem sofisticada, clara e confiável para uma clínica de estética.</p>
-      </div>
-
-      <div>
-        <h3>Solução</h3>
-        <p>Layout limpo, tipografia editorial, cores suaves e chamadas diretas para agendamento.</p>
-      </div>
-
-      <div>
-        <h3>Estilo</h3>
-        <p>Minimalista, elegante, feminino e premium.</p>
-      </div>
+<!-- CATEGORIAS -->
+<section id="explorar">
+  <div class="container">
+    <div class="section-head center reveal">
+      <h2>O que você está procurando? <span style="color:var(--violet-2);">✦</span></h2>
+      <p>Escolha a categoria e encontre a experiência perfeita para você.</p>
     </div>
-  </section>
-
-  <section class="case-section" id="case-vertice">
-    <div class="case-top">
-      <p class="eyebrow">Case conceitual</p>
-      <h2>Studio Vértice</h2>
-      <p>
-        Website para escritório de arquitetura, com estética editorial,
-        minimalista e forte presença visual.
-      </p>
+    <div class="cards" id="cardsWrap">
+      <a class="card card-1" href="negocio.html">
+        <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+        <h3>Para meu negócio</h3>
+        <p>Sites profissionais para empresas, marcas e profissionais.</p>
+        <span class="link">Explorar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+      </a>
+      <a class="card card-2" href="presentear.html">
+        <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg></div>
+        <h3>Para presentear</h3>
+        <p>Experiências digitais feitas para criar uma surpresa especial.</p>
+        <span class="link">Explorar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+      </a>
+      <a class="card card-3" href="evento.html">
+        <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <h3>Para meu evento</h3>
+        <p>Convites e páginas interativas para momentos importantes.</p>
+        <span class="link">Explorar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+      </a>
     </div>
+  </div>
+</section>
 
-    <div class="case-visual case-vertice">
-      <div class="case-browser dark">
-        <small>STUDIO VÉRTICE</small>
-        <h3>Arquitetura silenciosa, precisa e atemporal.</h3>
-        <p>Projetos residenciais e comerciais com linguagem contemporânea.</p>
-      </div>
+<!-- NURE LAB -->
+<section id="lab">
+  <div class="container">
+    <div class="lab-panel reveal">
+      <div class="lab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--violet-2)" stroke-width="2"><path d="M9 3h6M10 3v5.5L5 18a2 2 0 001.7 3h10.6a2 2 0 001.7-3l-5-9.5V3"/></svg></div>
+      <h2>Nure Lab <span style="color:var(--violet-2);">✦</span></h2>
+      <p>Nosso laboratório criativo. Onde experimentamos novas formas de criar na web.</p>
+      <a href="lab.html" class="btn btn-outline">
+        Explorar Nure Lab
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+      </a>
     </div>
+  </div>
+</section>
 
-    <div class="case-details">
-      <div>
-        <h3>Objetivo</h3>
-        <p>Apresentar um escritório de arquitetura como uma marca autoral e sofisticada.</p>
+<!-- CTA -->
+<section id="contato">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <div class="cta-left">
+        <div class="cta-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="color:var(--violet-2);"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.5.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg></div>
+        <div>
+          <h4>Tem uma ideia?</h4>
+          <p>Vamos transformar em uma experiência incrível.</p>
+        </div>
       </div>
-
-      <div>
-        <h3>Solução</h3>
-        <p>Composição visual com alto contraste, textos curtos e sensação de revista premium.</p>
-      </div>
-
-      <div>
-        <h3>Estilo</h3>
-        <p>Sóbrio, minimalista, arquitetônico e elegante.</p>
-      </div>
+      <a href="https://wa.me/5563991304625" class="btn btn-primary" target="_blank" rel="noopener">
+        Falar com a Nure
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.5.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm5.9 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5s.7 1.7.7 1.8c.1.2.1.3 0 .5s-.2.3-.3.5-.3.4-.4.5c-.1.2-.3.3-.1.6.2.3.9 1.4 1.9 2.3 1.3 1.1 2.4 1.5 2.7 1.6.3.1.5.1.7-.1s.7-.8.9-1.1.4-.2.6-.1l1.6.8c.2.1.4.2.4.3.1.2.1.9-.1 1.5z"/></svg>
+      </a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="services" id="servicos">
-    <div class="section-heading">
-      <p class="eyebrow">O que fazemos</p>
-      <h2>Soluções digitais para marcas que querem se posicionar melhor.</h2>
-    </div>
-
-    <div class="service-list">
-      <div class="service-item">
-        <span>01</span>
-        <h3>Sites Institucionais</h3>
-        <p>Sites elegantes para empresas, profissionais e marcas que precisam transmitir confiança.</p>
-      </div>
-
-      <div class="service-item">
-        <span>02</span>
-        <h3>Landing Pages</h3>
-        <p>Páginas criadas para vender, captar contatos, lançar produtos ou divulgar serviços.</p>
-      </div>
-
-      <div class="service-item">
-        <span>03</span>
-        <h3>Design Digital</h3>
-        <p>Direção visual, organização estética e presença digital com aparência profissional.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="process" id="processo">
-    <p class="eyebrow">Processo</p>
-
-    <h2>Simples, claro e direto ao ponto.</h2>
-
-    <div class="process-line">
-      <div>
-        <span>01</span>
-        <h3>Briefing</h3>
-      </div>
-
-      <div>
-        <span>02</span>
-        <h3>Design</h3>
-      </div>
-
-      <div>
-        <span>03</span>
-        <h3>Desenvolvimento</h3>
-      </div>
-
-      <div>
-        <span>04</span>
-        <h3>Entrega</h3>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta" id="contato">
-    <p class="eyebrow">Vamos conversar?</p>
-
-    <h2>Vamos criar o próximo site da sua marca?</h2>
-
-    <div class="hero-buttons">
-      <a href="https://tally.so/r/obk9oO" target="_blank" class="btn-light">Solicitar orçamento</a>
-      <a href="https://www.instagram.com/nure__studio" target="_blank" class="btn-outline-light">Ver Instagram</a>
-    </div>
-  </section>
-
-</main>
-
+<!-- FOOTER -->
 <footer>
-  <div>
-    <h3>Nure Studio</h3>
-    <p>Design digital, sites e landing pages para marcas que valorizam estética e presença profissional.</p>
-  </div>
-
-  <div>
-    <a href="#inicio">Home</a>
-    <a href="#projetos">Projetos</a>
-    <a href="#servicos">Serviços</a>
-    <a href="#contato">Contato</a>
-  </div>
-
-  <div>
-    <a href="https://www.instagram.com/nure__studio" target="_blank">Instagram</a>
-    <a href="https://tally.so/r/obk9oO" target="_blank">Formulário</a>
+  <div class="container footer-row">
+    <div class="logo" style="font-size:18px;">NURE<sup>+</sup><span class="tag">STUDIO</span></div>
+    <p>© 2026 Nure Studio. Todos os direitos reservados.</p>
+    <div class="socials">
+      <a href="https://www.instagram.com/nure__studio" target="_blank" rel="noopener" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+      <a href="#" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8a4.5 4.5 0 01-3.8-4.3h-3.2v14.2a2.6 2.6 0 11-2.6-2.6c.3 0 .5 0 .8.1V9.9a5.9 5.9 0 105 5.8V9.3a7.6 7.6 0 004.1 1.2V7.3a4.5 4.5 0 01-.3-1.5z"/></svg></a>
+      <a href="mailto:contato@nurestudio.com" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg></a>
+    </div>
   </div>
 </footer>
 
-<div class="copy">
-  <span>© 2026 Nure Studio</span>
-  <span>Design digital independente</span>
-</div>
-<!-- BOTÃO PEQUENO E FLUTUANTE DO WHATSAPP -->
-<a
-  href="https://wa.me/5563991304625?text=Olá%21%20Vim%20pelo%20site%20da%20Nure%20Studio%20e%20gostaria%20de%20solicitar%20um%20orçamento."
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Falar com a Nure Studio pelo WhatsApp"
-  style="
-    position: fixed;
-    right: 18px;
-    bottom: 18px;
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    background: #25D366;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 999999;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-    text-decoration: none;
-  "
->
-  <svg
-    viewBox="0 0 32 32"
-    width="29"
-    height="29"
-    aria-hidden="true"
-    style="display:block;"
-  >
-    <path
-      fill="#ffffff"
-      d="M16.04 3C9.42 3 4.03 8.27 4.03 14.76c0 2.31.69 4.57 1.99 6.49L4 29l7.98-2.03a12.2 12.2 0 0 0 4.05.69h.01c6.62 0 12.01-5.27 12.01-11.76C28.05 9.41 22.66 3 16.04 3Zm0 21.67h-.01a9.23 9.23 0 0 1-3.72-.78l-.53-.23-4.73 1.2 1.26-4.51-.25-.55a8.78 8.78 0 0 1-1.02-4.12c0-4.94 4.04-8.96 9.01-8.96 4.96 0 9 4.02 9 8.96 0 4.95-4.04 8.99-9.01 8.99Zm4.94-6.72c-.27-.13-1.6-.78-1.85-.87-.25-.09-.43-.13-.61.13-.18.26-.7.87-.86 1.05-.16.17-.32.2-.59.07-.27-.14-1.14-.42-2.17-1.33a8.2 8.2 0 0 1-1.5-1.84c-.16-.27-.02-.41.12-.54.12-.12.27-.31.41-.46.13-.16.18-.27.27-.45.09-.17.04-.33-.02-.46-.07-.13-.61-1.46-.84-2-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.47.07-.72.33-.25.27-.95.92-.95 2.25 0 1.32.97 2.6 1.1 2.78.14.17 1.9 2.88 4.61 4.04.64.28 1.15.44 1.54.57.65.2 1.23.17 1.7.1.52-.08 1.6-.65 1.83-1.28.22-.64.22-1.19.16-1.3-.07-.12-.25-.19-.52-.32Z"
-    />
-  </svg>
-</a>
-
+<script src="script.js"></script>
 </body>
 </html>
