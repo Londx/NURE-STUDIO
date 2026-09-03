@@ -32,14 +32,13 @@ function moveIndicatorTo(el){
   navIndicator.style.width = (r.width + 20) + 'px';
 }
 
-let activeLink = navItems[0];
+let activeLink = navItems.find(a => a.classList.contains('active')) || navItems[0];
 
 navItems.forEach(a=>{
   a.addEventListener('mouseenter', ()=> moveIndicatorTo(a));
 });
 navLinks.addEventListener('mouseleave', ()=> moveIndicatorTo(activeLink));
 
-// posiciona o indicador assim que a fonte carrega e no load
 window.addEventListener('load', ()=>{
   moveIndicatorTo(activeLink);
   navLinks.classList.add('ready');
@@ -106,7 +105,7 @@ document.querySelectorAll('.btn').forEach(btn=>{
   btn.addEventListener('mouseleave',()=>{ btn.style.transform=''; });
 });
 
-// ===== Card tilt =====
+// ===== Card tilt (home) =====
 document.querySelectorAll('.card').forEach(card=>{
   card.addEventListener('mousemove',(e)=>{
     const r = card.getBoundingClientRect();
@@ -154,51 +153,10 @@ document.querySelectorAll('.card').forEach(card=>{
   loop();
 })();
 
-// ================================================================
-// PÁGINA: EXPLORAR — tilt 3D e reveal dos cards de universo
-// (querySelectorAll retorna lista vazia em páginas sem .uni-card,
-// então isso não quebra em nenhuma outra página)
-// ================================================================
-document.querySelectorAll('.uni-card').forEach(card=>{
-  card.addEventListener('mousemove',(e)=>{
-    const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left)/r.width - .5;
-    const y = (e.clientY - r.top)/r.height - .5;
-    card.style.transform = `translateY(-12px) rotateX(${-y*6}deg) rotateY(${x*8}deg)`;
-  });
-  card.addEventListener('mouseleave',()=>{ card.style.transform=''; });
-});
-
-const uniIo = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){ e.target.classList.add('in'); uniIo.unobserve(e.target); }
-  });
-}, {threshold:.15});
-document.querySelectorAll('.uni-card').forEach(el=>uniIo.observe(el));
-
-// ================================================================
-// PÁGINA: PARA MEU NEGÓCIO — reveal dos service-cards + clique nas
-// perguntas de "Qual combina com você?" destaca e rola até o card
-// (querySelectorAll vazio em outras páginas = não faz nada, sem erro)
-// ================================================================
+// ===== Páginas de categoria — reveal dos service-cards =====
 const serviceIo = new IntersectionObserver((entries)=>{
   entries.forEach(e=>{
     if(e.isIntersecting){ e.target.classList.add('in'); serviceIo.unobserve(e.target); }
   });
 }, {threshold:.15});
 document.querySelectorAll('.service-card').forEach(el=>serviceIo.observe(el));
-
-document.querySelectorAll('.match-row').forEach(row=>{
-  row.addEventListener('click', ()=>{
-    const targetId = row.dataset.target;
-    const target = document.getElementById(targetId);
-    if(!target) return;
-    target.scrollIntoView({behavior:'smooth', block:'center'});
-    document.querySelectorAll('.service-card').forEach(c=>c.classList.remove('highlight'));
-    // pequeno delay pra garantir que o scroll já começou antes do highlight
-    setTimeout(()=>{
-      target.classList.add('highlight');
-      setTimeout(()=> target.classList.remove('highlight'), 1200);
-    }, 300);
-  });
-});
