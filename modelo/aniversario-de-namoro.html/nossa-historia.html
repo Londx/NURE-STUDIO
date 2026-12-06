@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nossa História · Modelo de exemplo · Nure Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#2b1519;--vinho:#4a2429;--rosa:#d9a3a0;--blush:#f7ddd6;--creme:#fcefea;--tinta:#4a2a2c;--escuro:#7a4448;
+--serif:'Cormorant Garamond',Georgia,serif;--script:'Pinyon Script','Snell Roundhand',cursive}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--serif);font-size:1.15rem;line-height:1.5;color:var(--tinta);background:var(--creme)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--rosa);outline-offset:3px}
+h2{font-weight:400;font-size:1.7rem;text-align:center;margin-bottom:22px}
+h2::before,h2::after{content:"";display:inline-block;width:clamp(20px,8vw,90px);height:1px;background:var(--rosa);vertical-align:middle;margin:0 14px}
+
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+ padding:12px clamp(16px,5vw,80px);background:rgba(43,21,25,.94);backdrop-filter:blur(8px);color:var(--blush)}
+.logo{font-size:1.5rem;letter-spacing:.25em}.logo small{font-size:.6rem;letter-spacing:.3em;margin-left:6px}
+.top nav{display:flex;gap:18px;align-items:center}
+.top a{color:inherit;text-decoration:none}
+.btn{display:inline-block;border:1px solid var(--rosa);background:none;color:var(--blush);padding:8px 20px;border-radius:999px;text-decoration:none}
+.btn.cheio{background:var(--rosa);color:var(--noite);font-weight:600}
+
+.hero{position:relative;color:var(--blush);padding:56px clamp(20px,7vw,110px) 90px;
+ background:radial-gradient(55% 90% at 78% 25%,#6b3a3c,transparent),radial-gradient(40% 60% at 5% 90%,#4a2429,transparent),var(--noite);
+ display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}
+.hero h1{font-family:var(--script);font-weight:400;font-size:clamp(3rem,9vw,5.6rem);line-height:1.05;color:#f0b8b0}
+.hero p{font-size:1.5rem;margin:12px 0 24px;max-width:22ch}
+.hero-img{position:relative;min-height:280px}
+.hero-img .pol{position:absolute;right:12%;top:0;width:min(62%,250px);--r:4deg}
+.nota{position:absolute;right:0;bottom:0;width:min(52%,200px);padding:18px 16px;background:#f3cfc7;color:var(--escuro);
+ font-style:italic;font-size:1.3rem;line-height:1.2;transform:rotate(-8deg);box-shadow:0 8px 20px rgba(0,0,0,.35);
+ clip-path:polygon(0 4%,8% 0,20% 3%,35% 0,50% 3%,70% 0,88% 3%,100% 0,100% 96%,90% 100%,70% 97%,50% 100%,30% 97%,10% 100%,0 96%)}
+
+.contador{position:relative;z-index:2;max-width:980px;margin:-44px auto 0;width:calc(100% - 32px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+ gap:10px 26px;padding:18px 28px;border-radius:26px;background:linear-gradient(var(--vinho),#3a1b20);color:var(--blush);box-shadow:0 14px 30px rgba(43,21,25,.4)}
+.contador div{text-align:center;line-height:1}.contador b{display:block;font-size:2.4rem;font-weight:400}.contador small{font-size:.95rem}
+
+main{background:linear-gradient(var(--blush),var(--creme) 40%);padding:70px clamp(16px,5vw,80px) 40px;margin-top:-40px;display:grid;gap:64px}
+.pol{background:#fbeee9;padding:10px 10px 8px;box-shadow:0 8px 20px rgba(74,36,41,.28);transform:rotate(var(--r,0deg));position:relative}
+.pol .img{aspect-ratio:1/.85;background:var(--g);display:grid;place-items:center;color:rgba(255,255,255,.55);font-size:2.2rem}
+.pol .img::after{content:"\2661"}
+.pol small{display:block;text-align:center;font-style:italic;margin-top:8px;color:var(--escuro);line-height:1.2}
+.pol small i{display:block;font-size:.9rem}
+
+.trilho{display:flex;gap:26px;align-items:center}
+.rolo{display:flex;gap:30px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 10px 28px;flex:1;scrollbar-width:none}
+.rolo .pol{flex:0 0 190px;scroll-snap-align:center}
+.seta{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--noite);color:var(--blush)}
+
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:10px}
+.motivos{list-style:none;padding:0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:12px 28px;counter-reset:m}
+.motivos li{counter-increment:m;display:flex;align-items:center;gap:12px}
+.motivos li::before{content:counter(m);flex:none;width:28px;height:28px;border-radius:50%;background:var(--rosa);color:#fff;display:grid;place-items:center;font-size:.95rem}
+
+.card{background:#efc4bf;border-radius:26px;padding:24px 28px}
+.card h3{font-style:italic;font-weight:400;font-size:1.7rem;margin-bottom:6px}
+.audio{display:flex;align-items:center;gap:12px;margin-top:14px}
+.play{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--noite);color:var(--blush)}
+.onda{flex:1;display:flex;align-items:center;gap:2px;height:34px}
+.onda i{flex:1;background:#b98a88;border-radius:2px}.onda i.on{background:var(--noite)}
+.cartas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.carta{border:0;background:#efc4bf;padding:34px 10px 18px;font-style:italic;line-height:1.2;box-shadow:0 6px 14px rgba(74,36,41,.25);transform:rotate(var(--r));
+ clip-path:polygon(0 0,50% 30%,100% 0,100% 100%,0 100%)}
+.carta::before{content:"\2665";display:block;color:var(--escuro);margin:-14px 0 14px}
+dialog{border:0;border-radius:6px;padding:34px 30px;max-width:min(88vw,420px);background:var(--creme);color:var(--tinta);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(43,21,25,.7)}
+dialog p{font-size:1.35rem;font-style:italic;margin:10px 0 20px}
+
+.quiz{max-width:560px;margin:0 auto;text-align:center}
+.quiz .ops{display:grid;gap:10px;margin-top:14px}
+.quiz .ops button{border:1px solid var(--rosa);background:#fff6f3;border-radius:999px;padding:10px}
+.quiz .ok{background:#cfe3c8!important}.quiz .no{background:#efb7b0!important}
+.surpresa{text-align:center}
+.surpresa p{font-size:1.4rem;font-style:italic;min-height:2.6em;margin-top:14px}
+.cora{position:fixed;bottom:-30px;color:var(--rosa);font-size:1.6rem;animation:voa 3.5s ease-in forwards;pointer-events:none;z-index:50}
+@keyframes voa{to{transform:translateY(-105vh) rotate(20deg);opacity:0}}
+
+footer{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;color:var(--blush);padding:60px clamp(20px,7vw,110px);
+ background:linear-gradient(rgba(43,21,25,.55),var(--noite)),linear-gradient(170deg,#7a3f3a,#2b1519)}
+footer h2{text-align:left;font-family:var(--script);font-size:2.4rem;margin-bottom:6px}footer h2::before,footer h2::after{display:none}
+.prox{border:1px solid var(--rosa);border-radius:22px;padding:14px 22px;text-align:center}
+
+@media(max-width:760px){.hero,.duas,footer{grid-template-columns:1fr}.hero-img{min-height:300px}.galeria{grid-template-columns:repeat(2,1fr)}
+ .motivos{grid-auto-flow:row;grid-template-rows:none}.cartas{grid-template-columns:1fr}.seta{display:none}.top nav a:not(.btn){display:none}}
+@media(prefers-reduced-motion:reduce){.cora{display:none}.rolo{scroll-behavior:auto}}
+
+.passos{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;background:var(--noite);color:var(--blush);padding:8px 16px;font-size:1rem;border-top:1px solid #4a2429}
+.passos a{color:inherit;text-decoration:none;opacity:.6;padding:4px 0;border-bottom:2px solid transparent}
+.passos a[aria-current]{opacity:1;border-color:var(--rosa)}
+.cap{background:var(--noite);color:var(--blush);text-align:center;padding:34px 20px 64px}
+.cap h1{font-family:var(--script);font-weight:400;font-size:clamp(2.6rem,8vw,4rem);color:#f0b8b0;line-height:1.1}
+.cap+main{margin-top:-24px;padding-top:50px}
+.passos span{opacity:.35}
+[id^=cap]{scroll-margin-top:96px}
+#linha{scroll-margin-top:96px}
+.fim{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding-bottom:20px}
+.fim .btn:not(.cheio){color:var(--escuro)}
+</style>
+</head>
+<body>
+<div id="cap1">
+<section class="hero">
+ <div><h1>Nossa História ♡</h1><p>Um amor, mil momentos e um futuro inteiro pela frente.</p>
+ <a class="btn" href="#linha">Descobrir nossa história ↓</a></div>
+ <div class="hero-img"><div class="pol" style="--g:linear-gradient(160deg,#f2a58e,#a8506b 55%,#3b2336)"><div class="img"></div></div>
+ <div class="nota">Obrigada por ser meu lugar favorito. ♡</div></div>
+</section>
+<div class="contador"><span>Estamos juntos há:</span><div><b id="c0">0</b><small id="l0">anos</small></div><div><b id="c1">0</b><small id="l1">meses</small></div><div><b id="c2">0</b><small id="l2">dias</small></div><div><b id="c3">0</b><small>horas</small></div><div><b id="c4">0</b><small>minutos</small></div></div>
+<main>
+ <section id="linha"><h2>Nossa linha do tempo ♡</h2><div class="trilho"><button class="seta" data-d="-1" aria-label="Anterior">←</button><div class="rolo" id="rolo"></div><button class="seta" data-d="1" aria-label="Próximo">→</button></div></section>
+ <div class="fim"><button class="btn cheio seguir" data-n="2">Continuar: Nós dois ↓</button></div>
+</main>
+</div>
+<div id="cap2" hidden>
+<div class="cap"><h1>Nós dois ♡</h1><p>Alguns pedacinhos e os motivos de tudo.</p></div>
+<main><div class="duas">
+ <section><h2>Um pedacinho de nós ♡</h2><div class="galeria" id="gal"></div></section>
+ <section><h2>10 motivos para eu te amar ♡</h2><ol class="motivos" id="mot"></ol></section>
+</div><div class="fim"><button class="btn cheio seguir" data-n="3">Continuar: Mensagens ↓</button></div></main>
+</div>
+<div id="cap3" hidden>
+<div class="cap"><h1>Mensagens ♡</h1><p>Palavras para ouvir e para guardar.</p></div>
+<main><div class="duas">
+ <section class="card"><h3>Se pudesse te dizer uma coisa agora…</h3><p>Eu só queria que você soubesse o quanto você significa pra mim. Obrigada por existir, por ficar, por fazer parte da minha vida. Eu te amo! ♡</p>
+  <div class="audio"><button class="play" id="play" aria-label="Ouvir áudio">▶</button><div class="onda" id="onda"></div><small id="tempo">0:00 / 0:15</small></div></section>
+ <section><h2>Cartas secretas ♡</h2><div class="cartas" id="cartas"></div></section>
+</div><div class="fim"><button class="btn cheio seguir" data-n="4">Continuar: Final ↓</button></div></main>
+<dialog id="dlg"><h3 id="dt"></h3><p id="dp"></p><button class="btn cheio" id="dx" style="color:#2b1519">Fechar</button></dialog>
+</div>
+<div id="cap4" hidden>
+<div class="cap"><h1>Quase no fim ♡</h1><p>Um joguinho e uma última surpresa.</p></div>
+<main><div class="duas">
+ <section class="quiz"><h2>Quiz do casal ♡</h2><p id="qp"></p><div class="ops" id="qo"></div></section>
+ <section class="surpresa"><h2>Uma última surpresa ♡</h2><button class="btn cheio" id="surp">Abrir surpresa</button><p id="stxt"></p></section>
+</div><div class="fim"><button class="btn" id="topo">Rever do começo ↑</button><a class="btn cheio" href="https://nure-studio.vercel.app/#personalizar">Quero um assim</a></div></main>
+<footer>
+ <div><h2>E que venham os próximos capítulos… ♡</h2><p>Se eu pudesse escolher novamente, ainda escolheria viver tudo isso com você. Obrigada por ser o meu tudo. Eu te amo, hoje e sempre.</p></div>
+ <div class="prox"><small>Nosso próximo aniversário em…</small><br><span id="prox"></span></div>
+</footer>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+var G=['linear-gradient(160deg,#f2a58e,#a8506b 55%,#3b2336)','linear-gradient(#8fb0c9,#e9b9a4 60%,#4a3a3a)','linear-gradient(#e7a07c,#6e3e5a)','linear-gradient(#9ec2d8,#35607a)','linear-gradient(#c9a38a,#5a3a35)'];
+function pol(i,leg,sub){var r=((i*7)%9)-4;return '<div class="pol" style="--g:'+G[i%5]+';--r:'+r+'deg"><div class="img"></div><small>'+(sub?'<i>'+sub+'</i>':'')+leg+'</small></div>'}
+var T=[['24/01/2024','Nos conhecemos ♡'],['15/03/2024','Nosso primeiro encontro ♡'],['20/07/2024','Nosso primeiro beijo ♡'],['12/11/2024','Nossa primeira viagem ♡'],['Hoje','E ainda tem muito mais… ♡']];
+if($('rolo'))$('rolo').innerHTML=T.map(function(t,i){return pol(i,t[1],t[0])}).join('');
+if($('gal'))$('gal').innerHTML=[0,1,2,3].map(function(i){return pol(i+1,'')}).join('');
+document.querySelectorAll('.seta').forEach(function(b){b.onclick=function(){$('rolo').scrollBy({left:b.dataset.d*230,behavior:'smooth'})}});
+if($('mot'))$('mot').innerHTML=['Seu sorriso','Seu jeitinho','Seu apoio','Nossa conexão','Você me faz bem','Nossas conversas','Seu abraço','Seu amor por mim','Você acredita em mim','Tudo em você ♡'].map(function(m){return '<li>'+m+'</li>'}).join('');
+
+if($('play')){
+var bars='';for(var k=0;k<44;k++){bars+='<i style="height:'+(20+Math.abs(Math.sin(k*1.7)*70))+'%"></i>'}$('onda').innerHTML=bars;
+var t=0,tm=null,bs=$('onda').children;
+function fmt(s){return '0:'+('0'+Math.floor(s)).slice(-2)}
+$('play').onclick=function(){
+ if(tm){clearInterval(tm);tm=null;$('play').textContent='▶';return}
+ if(t>=15)t=0;$('play').textContent='❚❚';
+ tm=setInterval(function(){t+=.1;for(var j=0;j<bs.length;j++)bs[j].className=j<t/15*bs.length?'on':'';$('tempo').textContent=fmt(t)+' / 0:15';
+  if(t>=15){clearInterval(tm);tm=null;$('play').textContent='▶'}},100)};
+
+}
+if($('cartas')){
+var C=[['Abra quando sentir saudade','Feche os olhos e lembre do nosso abraço. Eu também estou pensando em você agora. Falta pouco para a gente se ver. ♡'],['Abra quando estiver triste','Você é mais forte do que imagina e eu estou aqui, sempre. Respira fundo: esse dia passa, e eu fico. ♡'],['Abra quando precisar sorrir','Lembra do nosso primeiro encontro, quando derrubei o sorvete? Pois é. Sorri aí, vai. ♡']];
+$('cartas').innerHTML=C.map(function(c,i){return '<button class="carta" style="--r:'+(i*3-3)+'deg" data-i="'+i+'">'+c[0]+'</button>'}).join('');
+$('cartas').onclick=function(e){var b=e.target.closest('.carta');if(!b)return;var c=C[b.dataset.i];$('dt').textContent=c[0];$('dp').textContent=c[1];$('dlg').showModal()};
+$('dx').onclick=function(){$('dlg').close()};
+
+}
+if($('qo')){
+var Q=[['Em que mês nos conhecemos?',['Janeiro','Março','Julho'],0],['O que aconteceu em 20/07/2024?',['Primeira viagem','Primeiro beijo','Primeiro encontro'],1],['Qual é o meu lugar favorito?',['A praia','Em casa','Ao seu lado'],2]];
+var qi=0,pts=0;
+function quiz(){var q=Q[qi];if(!q){$('qp').textContent='Você acertou '+pts+' de '+Q.length+'! '+(pts==Q.length?'Nosso amor é nota 10 ♡':'Vamos relembrar tudo de novo? ♡');$('qo').innerHTML='';return}
+ $('qp').textContent=q[0];$('qo').innerHTML=q[1].map(function(o,i){return '<button data-i="'+i+'">'+o+'</button>'}).join('')}
+$('qo').onclick=function(e){var b=e.target.closest('button');if(!b||$('qo').dataset.l)return;$('qo').dataset.l=1;var ok=+b.dataset.i===Q[qi][2];if(ok)pts++;b.className=ok?'ok':'no';
+ if(!ok)$('qo').children[Q[qi][2]].className='ok';setTimeout(function(){qi++;delete $('qo').dataset.l;quiz()},1100)};
+quiz();
+
+}
+if($('surp')){
+$('surp').onclick=function(){$('stxt').textContent='Sábado à noite eu cuido de tudo. Só vista algo bonito e me espere às 19h. ♡';
+ for(var i=0;i<24;i++){var h=document.createElement('span');h.className='cora';h.textContent='♥';h.style.left=Math.random()*100+'vw';h.style.animationDelay=Math.random()*1.2+'s';document.body.appendChild(h);setTimeout(function(x){x.remove()},5000,h)}};
+
+}
+/* Contadores */
+var S=new Date(2024,6,20,19,0);
+function df(a,b){var y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate(),h=b.getHours()-a.getHours(),n=b.getMinutes()-a.getMinutes();
+ if(n<0){n+=60;h--}if(h<0){h+=24;d--}if(d<0){d+=new Date(b.getFullYear(),b.getMonth(),0).getDate();m--}if(m<0){m+=12;y--}return[y,m,d,h,n]}
+function tick(){var n=new Date(),v=df(S,n);if($('c0')){for(var i=0;i<5;i++)$('c'+i).textContent=v[i];
+ $('l0').textContent=v[0]==1?'ano':'anos';$('l1').textContent=v[1]==1?'mês':'meses';$('l2').textContent=v[2]==1?'dia':'dias'}
+ if(!$('prox'))return;
+ var p=new Date(n.getFullYear(),6,20,19,0);if(p<=n)p.setFullYear(p.getFullYear()+1);var s=Math.floor((p-n)/1000);
+ $('prox').textContent=Math.floor(s/86400)+' dias '+Math.floor(s%86400/3600)+' h '+Math.floor(s%3600/60)+' min '+s%60+' s'}
+tick();setInterval(tick,1000);
+
+var N=['Nossa história','Nós dois','Mensagens','Final'],aberto=1;
+var suave=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+document.body.insertAdjacentHTML('afterbegin','<header class="top"><span class="logo">NURE<small>STUDIO ✦</small></span><nav><a href="https://nure-studio.vercel.app/#catalogo">Voltar ao catálogo</a><a class="btn cheio" href="https://nure-studio.vercel.app/#personalizar">Personalizar este modelo</a></nav></header><nav class="passos" id="passos" aria-label="Capítulos"></nav>');
+function passos(){$('passos').innerHTML=N.map(function(n,i){return i<aberto?'<a href="#cap'+(i+1)+'"'+(i+1==aberto?' aria-current="step"':'')+'>'+(i+1)+'. '+n+'</a>':'<span>'+(i+1)+'. '+n+'</span>'}).join('')}
+passos();
+document.querySelectorAll('.seguir').forEach(function(b){b.onclick=function(){
+ var n=+b.dataset.n,s=$('cap'+n);s.hidden=false;b.parentNode.hidden=true;aberto=n;passos();s.scrollIntoView({behavior:suave})}});
+if($('topo'))$('topo').onclick=function(){scrollTo({top:0,behavior:suave})};
+</script>
+</body>
+</html>
