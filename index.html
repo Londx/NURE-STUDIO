@@ -260,18 +260,18 @@ var G={festas:'linear-gradient(160deg,#6b3d3a,#c48a7c)',presentes:'linear-gradie
 var CH=[['todos','Todos'],['festas','Festas e Eventos'],['presentes','Presentes Digitais'],['eventos','Eventos Especiais'],['negocios','Para Negócios'],['datas','Datas Especiais']];
 var COL=[['#f6d3cb','#e8b2a5','#8c4538','Rosé'],['#f3e3c3','#d9bf8c','#6b4a1f','Champagne'],['#eadacb','#c9a58f','#5a3a2c','Nude'],['#7a3b45','#4a1f28','#f6d3cb','Vinho']];
 function mk(n,c,p,e,d,nm,tit,msg,dt,btn,col,ft,ex){return{n:n,c:c,p:p,e:e,d:d,nm:nm,tit:tit,msg:msg,dt:dt,btn:btn,col:col,ft:ft,ex:ex||''}}
-var P=[mk('Aniversário de 15 Anos','festas',49,'🌹','Convite elegante com confirmação de presença.','Maria Clara','15 anos','Você está convidado(a)!','20 de março · 19h','Confirmar presença',0,SC),
-mk('Aniversário Infantil','festas',39,'🎈','Divertido e colorido para os pequenos.','Pedro faz 5','Festa na fazendinha','Venha brincar com a gente!','18 de maio · 15h','Eu vou!',1,SR),
-mk('Chá de Bebê','festas',45,'🍼','Delicado, para celebrar a chegada do bebê.','Helena','Chá de bebê','Venha celebrar a chegada dela','12 de abril · 15h','Confirmar presença',2,SC),
-mk('Casamento','eventos',89,'💍','Papelaria fina com mapa e confirmação.','Ana & João','Casamento','Convidam para a celebração do seu amor','10 de maio · 17h','Confirmar presença',1,SC),
-mk('Formatura','eventos',69,'🎓','Convite e identidade para a sua turma.','Turma 2026','Formatura','Vamos celebrar a conquista juntos','19 de dezembro · 20h','Confirmar presença',3,SR),
-mk('Noivado','eventos',59,'🥂','Um convite romântico para brindar.','Bia & Lucas','Noivado','Vamos brindar com a gente','3 de julho · 19h','Confirmar presença',0,SC),
-mk('Carta Digital','presentes',39,'💌','Uma carta que se revela ao abrir.','Para você','Uma carta','Escrevi isto com muito carinho','Abra quando quiser','Abrir carta',0,SC),
-mk('Álbum Surpresa','presentes',59,'🎁','Fotos e mensagens em uma surpresa.','Nossas memórias','Álbum','Cada foto guarda um pedacinho de nós','Desde 2020','Ver fotos',2,SR),
-mk('Dia das Mães','datas',45,'🌸','Homenagem delicada para quem você ama.','Mãe','Obrigada por tudo','Você é o meu lugar favorito','Dia das Mães','Abrir mensagem',0,SC),
+var P=[mk('Aniversário de 15 Anos','festas',49,'🌹','Convite elegante com confirmação de presença.','Maria Clara','15 anos','Você está convidado(a)!','20 de março · 19h','Confirmar presença',0,SC,'modelo/exemplo.html#15-anos'),
+mk('Aniversário Infantil','festas',39,'🎈','Divertido e colorido para os pequenos.','Pedro faz 5','Festa na fazendinha','Venha brincar com a gente!','18 de maio · 15h','Eu vou!',1,SR,'modelo/exemplo.html#infantil'),
+mk('Chá de Bebê','festas',45,'🍼','Delicado, para celebrar a chegada do bebê.','Helena','Chá de bebê','Venha celebrar a chegada dela','12 de abril · 15h','Confirmar presença',2,SC,'modelo/exemplo.html#cha-de-bebe'),
+mk('Casamento','eventos',89,'💍','Papelaria fina com mapa e confirmação.','Ana & João','Casamento','Convidam para a celebração do seu amor','10 de maio · 17h','Confirmar presença',1,SC,'modelo/exemplo.html#casamento'),
+mk('Formatura','eventos',69,'🎓','Convite e identidade para a sua turma.','Turma 2026','Formatura','Vamos celebrar a conquista juntos','19 de dezembro · 20h','Confirmar presença',3,SR,'modelo/exemplo.html#formatura'),
+mk('Noivado','eventos',59,'🥂','Um convite romântico para brindar.','Bia & Lucas','Noivado','Vamos brindar com a gente','3 de julho · 19h','Confirmar presença',0,SC,'modelo/exemplo.html#noivado'),
+mk('Carta Digital','presentes',39,'💌','Uma carta que se revela ao abrir.','Para você','Uma carta','Escrevi isto com muito carinho','Abra quando quiser','Abrir carta',0,SC,'modelo/exemplo.html#carta-digital'),
+mk('Álbum Surpresa','presentes',59,'🎁','Fotos e mensagens em uma surpresa.','Nossas memórias','Álbum','Cada foto guarda um pedacinho de nós','Desde 2020','Ver fotos',2,SR,'modelo/exemplo.html#album-surpresa'),
+mk('Dia das Mães','datas',45,'🌸','Homenagem delicada para quem você ama.','Mãe','Obrigada por tudo','Você é o meu lugar favorito','Dia das Mães','Abrir mensagem',0,SC,'modelo/exemplo.html#dia-das-maes'),
 mk('Aniversário de Namoro','datas',45,'❤️','Livro interativo da história de vocês dois.','1 ano de nós','Nossa história','Cada dia ao seu lado é especial','14 de junho','Ver nossa história',3,SC,'modelo/aniversario-de-namoro/nossa-historia.html'),
-mk('Cardápio Digital','negocios',79,'📇','Cardápio e tabela com a sua marca.','Café Nure','Cardápio','Sabores feitos com carinho','Seg a sáb · 8h às 18h','Ver cardápio',2,SR),
-mk('Site Profissional','negocios',490,'💻','Seu negócio online com acabamento premium.','Seu Negócio','Site profissional','Apresente sua marca com elegância','Entrega em até 7 dias','Falar conosco',3,SJ)];
+mk('Cardápio Digital','negocios',79,'📇','Cardápio e tabela com a sua marca.','Café Nure','Cardápio','Sabores feitos com carinho','Seg a sáb · 8h às 18h','Ver cardápio',2,SR,'modelo/exemplo.html#cardapio'),
+mk('Site Profissional','negocios',490,'💻','Seu negócio online com acabamento premium.','Seu Negócio','Site profissional','Apresente sua marca com elegância','Entrega em até 7 dias','Falar conosco',3,SJ,'modelo/exemplo.html#site-profissional')];
 var f='todos',pf='todos',sel=0,col=0,loaded=-1;
 
 /* ===== Catálogo: o card abre o WhatsApp; "Ver exemplo" abre o modelo pronto ===== */
