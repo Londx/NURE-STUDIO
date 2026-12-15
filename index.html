@@ -96,11 +96,16 @@ footer{border-top:1px solid var(--line);background:#150909}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(230px,17vw,300px),1fr));gap:20px}
 .pc{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);cursor:pointer;transition:.3s}
 .pc:hover{transform:translateY(-6px);border-color:var(--rose)}
-.pc .im{height:clamp(170px,13vw,220px);display:grid;place-items:center;font-size:60px;background:var(--g)}
+.pc .im{position:relative;height:clamp(170px,13vw,220px);display:grid;place-items:center;font-size:60px;background:var(--g)}
+.pc .tg{position:absolute;top:10px;right:10px;background:rgba(26,14,14,.78);border:1px solid var(--rose);color:var(--blush);border-radius:99px;padding:3px 10px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.06em}
 .pc .tx{padding:16px}
 .pc h3{margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:22px}
 .pc p{margin:4px 0 10px;color:var(--muted);font-size:14px}
 .pc b{color:var(--blush);font-weight:400}
+.pcl{display:block}
+.acts{padding:0 16px 16px}
+.ex{display:inline-block;border:1px solid var(--rose);border-radius:99px;padding:7px 18px;font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--blush);transition:.25s}
+.ex:hover{background:var(--rose);color:var(--bg)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .box{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:28px}
 label{display:block;font-size:12px;letter-spacing:.1em;color:var(--rose);margin:14px 0 6px;text-transform:uppercase}
@@ -223,7 +228,8 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--rose)}
 <label>Fonte do nome</label><select id="c-fonte"><option value="'Pinyon Script',cursive">Caligrafia</option><option value="'Cormorant Garamond',serif">Clássica</option><option value="'Jost',sans-serif">Moderna</option></select>
 <label>Cor</label><div class="sw" id="sw"></div>
 <p style="margin-top:24px"><button class="btn" id="c-add">Enviar pelo WhatsApp →</button></p></div>
-<div><div class="phone" id="pv" style="background:linear-gradient(170deg,var(--pa),var(--pb));color:var(--pt)"><div class="rose" id="pv-e">🌹</div><div class="nm" id="pv-n"></div><div class="ag" id="pv-t"></div><small><span id="pv-m"></span><br><span id="pv-d"></span></small><div class="rs" id="pv-b"></div></div></div></div></div></section>
+<div><div class="phone" id="pv" style="background:linear-gradient(170deg,var(--pa),var(--pb));color:var(--pt)"><div class="rose" id="pv-e">🌹</div><div class="nm" id="pv-n"></div><div class="ag" id="pv-t"></div><small><span id="pv-m"></span><br><span id="pv-d"></span></small><div class="rs" id="pv-b"></div></div>
+<p style="text-align:center;margin:20px 0 0"><a class="btn-o" id="pv-ex" target="_blank" rel="noopener" style="display:none">Ver exemplo completo →</a></p></div></div></div></section>
 
 <section class="view" id="v-exclusivo"><div class="pg" style="max-width:760px"><h1 class="serif">Projeto exclusivo</h1><p class="sub">Conte sua ideia e a Nure cria algo único para você.</p><div class="box"><form id="f-ex"><label>Nome</label><input required><label>E-mail ou WhatsApp</label><input required><label>Tipo de projeto</label><select><option>Convite</option><option>Identidade visual</option><option>Site profissional</option><option>Presente digital</option><option>Outro</option></select><label>Sua ideia</label><textarea rows="5" required></textarea><p style="margin-top:24px"><button class="btn">Solicitar um projeto →</button></p></form></div></div></section>
 
@@ -248,11 +254,12 @@ function toast(t){var o=$('toast');o.textContent=t;o.classList.add('on');setTime
 function money(n){return 'R$ '+n}
 
 /* ===== modelos (edite aqui nomes, preços e textos) ===== */
+/* O último valor de cada modelo (opcional) é o link do exemplo pronto: aparece o botão "Ver exemplo" */
 var SC="'Pinyon Script',cursive",SR="'Cormorant Garamond',serif",SJ="'Jost',sans-serif";
 var G={festas:'linear-gradient(160deg,#6b3d3a,#c48a7c)',presentes:'linear-gradient(160deg,#7a4a45,#b57a6c)',eventos:'linear-gradient(160deg,#5a3430,#d3a093)',negocios:'linear-gradient(160deg,#432724,#a06d5f)',datas:'linear-gradient(160deg,#6a3b3b,#d9a99e)'};
 var CH=[['todos','Todos'],['festas','Festas e Eventos'],['presentes','Presentes Digitais'],['eventos','Eventos Especiais'],['negocios','Para Negócios'],['datas','Datas Especiais']];
 var COL=[['#f6d3cb','#e8b2a5','#8c4538','Rosé'],['#f3e3c3','#d9bf8c','#6b4a1f','Champagne'],['#eadacb','#c9a58f','#5a3a2c','Nude'],['#7a3b45','#4a1f28','#f6d3cb','Vinho']];
-function mk(n,c,p,e,d,nm,tit,msg,dt,btn,col,ft){return{n:n,c:c,p:p,e:e,d:d,nm:nm,tit:tit,msg:msg,dt:dt,btn:btn,col:col,ft:ft}}
+function mk(n,c,p,e,d,nm,tit,msg,dt,btn,col,ft,ex){return{n:n,c:c,p:p,e:e,d:d,nm:nm,tit:tit,msg:msg,dt:dt,btn:btn,col:col,ft:ft,ex:ex||''}}
 var P=[mk('Aniversário de 15 Anos','festas',49,'🌹','Convite elegante com confirmação de presença.','Maria Clara','15 anos','Você está convidado(a)!','20 de março · 19h','Confirmar presença',0,SC),
 mk('Aniversário Infantil','festas',39,'🎈','Divertido e colorido para os pequenos.','Pedro faz 5','Festa na fazendinha','Venha brincar com a gente!','18 de maio · 15h','Eu vou!',1,SR),
 mk('Chá de Bebê','festas',45,'🍼','Delicado, para celebrar a chegada do bebê.','Helena','Chá de bebê','Venha celebrar a chegada dela','12 de abril · 15h','Confirmar presença',2,SC),
@@ -262,20 +269,20 @@ mk('Noivado','eventos',59,'🥂','Um convite romântico para brindar.','Bia & Lu
 mk('Carta Digital','presentes',39,'💌','Uma carta que se revela ao abrir.','Para você','Uma carta','Escrevi isto com muito carinho','Abra quando quiser','Abrir carta',0,SC),
 mk('Álbum Surpresa','presentes',59,'🎁','Fotos e mensagens em uma surpresa.','Nossas memórias','Álbum','Cada foto guarda um pedacinho de nós','Desde 2020','Ver fotos',2,SR),
 mk('Dia das Mães','datas',45,'🌸','Homenagem delicada para quem você ama.','Mãe','Obrigada por tudo','Você é o meu lugar favorito','Dia das Mães','Abrir mensagem',0,SC),
-mk('Aniversário de Namoro','datas',45,'❤️','Conte a história de vocês dois.','1 ano de nós','Nossa história','Cada dia ao seu lado é especial','14 de junho','Ver nossa história',3,SC),
+mk('Aniversário de Namoro','datas',45,'❤️','Livro interativo da história de vocês dois.','1 ano de nós','Nossa história','Cada dia ao seu lado é especial','14 de junho','Ver nossa história',3,SC,'modelo/aniversario-de-namoro/nossa-historia.html'),
 mk('Cardápio Digital','negocios',79,'📇','Cardápio e tabela com a sua marca.','Café Nure','Cardápio','Sabores feitos com carinho','Seg a sáb · 8h às 18h','Ver cardápio',2,SR),
 mk('Site Profissional','negocios',490,'💻','Seu negócio online com acabamento premium.','Seu Negócio','Site profissional','Apresente sua marca com elegância','Entrega em até 7 dias','Falar conosco',3,SJ)];
 var f='todos',pf='todos',sel=0,col=0,loaded=-1;
 
-/* ===== Catálogo: cada modelo abre o WhatsApp ===== */
+/* ===== Catálogo: o card abre o WhatsApp; "Ver exemplo" abre o modelo pronto ===== */
 function renderCat(){
  $('chips').innerHTML=CH.map(function(c){return '<button class="chip'+(c[0]===f?' on':'')+'" data-f="'+c[0]+'">'+c[1]+'</button>'}).join('');
- $('grid').innerHTML=P.map(function(p){return f==='todos'||p.c===f?'<a class="pc" style="display:block" target="_blank" rel="noopener" href="'+wa('Olá, Nure! Quero o modelo “'+p.n+'” ('+money(p.p)+').'+TAIL)+'"><div class="im" style="--g:'+G[p.c]+'">'+p.e+'</div><div class="tx"><h3>'+p.n+'</h3><p>'+p.d+'</p><b>'+money(p.p)+'</b></div></a>':''}).join('')}
+ $('grid').innerHTML=P.map(function(p){return f==='todos'||p.c===f?'<div class="pc"><a class="pcl" target="_blank" rel="noopener" href="'+wa('Olá, Nure! Quero o modelo “'+p.n+'” ('+money(p.p)+').'+TAIL)+'"><div class="im" style="--g:'+G[p.c]+'">'+(p.ex?'<span class="tg">com exemplo ✦</span>':'')+p.e+'</div><div class="tx"><h3>'+p.n+'</h3><p>'+p.d+'</p><b>'+money(p.p)+'</b></div></a>'+(p.ex?'<div class="acts"><a class="ex" target="_blank" rel="noopener" href="'+p.ex+'">Ver exemplo →</a></div>':'')+'</div>':''}).join('')}
 $('chips').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(b){f=b.dataset.f;renderCat()}});
 
 /* ===== Personalizar: prévia no site, pedido pelo WhatsApp ===== */
 function loadModel(i){sel=i;loaded=i;var p=P[i];$('c-nome').value=p.nm;$('c-tit').value=p.tit;$('c-msg').value=p.msg;$('c-data').value=p.dt;$('c-fonte').value=p.ft;col=p.col}
-function pv(){var c=COL[col],p=P[sel],v=$('pv');v.style.setProperty('--pa',c[0]);v.style.setProperty('--pb',c[1]);v.style.setProperty('--pt',c[2]);$('pv-n').textContent=$('c-nome').value;$('pv-n').style.fontFamily=$('c-fonte').value;$('pv-t').textContent=$('c-tit').value;$('pv-m').textContent=$('c-msg').value;$('pv-d').textContent=$('c-data').value;$('pv-b').textContent=p.btn;$('pv-e').textContent=p.e}
+function pv(){var c=COL[col],p=P[sel],v=$('pv');v.style.setProperty('--pa',c[0]);v.style.setProperty('--pb',c[1]);v.style.setProperty('--pt',c[2]);$('pv-n').textContent=$('c-nome').value;$('pv-n').style.fontFamily=$('c-fonte').value;$('pv-t').textContent=$('c-tit').value;$('pv-m').textContent=$('c-msg').value;$('pv-d').textContent=$('c-data').value;$('pv-b').textContent=p.btn;$('pv-e').textContent=p.e;var x=$('pv-ex');if(p.ex){x.href=p.ex;x.style.display='inline-block'}else{x.style.display='none'}}
 function renderPers(){
  $('pchips').innerHTML=CH.map(function(c){return '<button class="chip'+(c[0]===pf?' on':'')+'" data-pf="'+c[0]+'">'+c[1]+'</button>'}).join('');
  $('mrow').innerHTML=P.map(function(p,i){return pf==='todos'||p.c===pf?'<button class="mc'+(i===sel?' on':'')+'" data-m="'+i+'"><div class="im" style="--g:'+G[p.c]+'">'+p.e+'</div><span>'+p.n+'<small>'+money(p.p)+'</small></span></button>':''}).join('');
